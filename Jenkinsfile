@@ -4,42 +4,67 @@ pipeline {
 
     tools {
         jdk 'JDK21'
-        maven 'Maven-3.10'
+        maven 'Maven3'
     }
 
     stages {
 
-        stage('Checkout') {
+        stage('Git Checkout') {
             steps {
-                checkout scm
+                git branch: 'main',
+                url: 'https://github.com/vvce24cseaiml0104-web/SimpleCalculator.git'
             }
         }
 
-        stage('Build') {
+        stage('Compile') {
             steps {
-                bat 'java -version'
-                bat 'mvn -version'
-                bat 'mvn clean compile'
+                sh 'mvn clean compile'
             }
         }
 
-        stage('Unit Tests') {
+        stage('Unit Testing') {
             steps {
-                bat 'mvn test'
+                sh 'mvn test'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=Devopscie2'
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                    mvn sonar:sonar \
+                    -Dsonar.projectKey=Devopscie2 \
+                    -Dsonar.projectName=Devopscie2
+                    '''
                 }
             }
         }
 
         stage('Package') {
             steps {
-                bat 'mvn package -DskipTests'
+                sh 'mvn package -DskipTests'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t simplecalculator .'
+            }
+        }
+
+        stage('Docker Run') {
+            steps {
+                sh '''
+                docker rm -f simplecalculator || true
+                docker run -d --name simplecalculator simplecalculator
+                '''
+            }
+        }
+
+        stage('Demo Failure') {
+            steps {
+                echo 'Creating intentional failure'
+                sh 'exit 1'
             }
         }
     }
@@ -48,9 +73,14 @@ pipeline {
         always {
             junit allowEmptyResults: true,
                   testResults: 'target/surefire-reports/*.xml'
+        }
 
-            archiveArtifacts artifacts: 'target/*.jar',
-                             allowEmptyArchive: true
+        success {
+            echo 'Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'Pipeline failed intentionally or due to an error'
         }
     }
 }
