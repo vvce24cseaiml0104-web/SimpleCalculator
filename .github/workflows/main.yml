@@ -1,0 +1,38 @@
+
+name: Devopscie2 Maven Build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build Project
+        run: mvn clean compile
+
+      - name: Run Unit Tests
+        run: mvn test
+
+      - name: Package Project
+        run: mvn package -DskipTests
+
+      - name: Upload JAR File
+        uses: actions/upload-artifact@v4
+        with:
+          name: Devopscie2-JAR
+          path: target/*.jar
