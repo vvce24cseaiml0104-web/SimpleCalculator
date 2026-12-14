@@ -4,7 +4,7 @@ pipeline {
 
     tools {
         jdk 'JDK21'
-        maven 'Maven'
+        maven 'Maven-3.10'
     }
 
     stages {
@@ -12,12 +12,13 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                url: 'https://github.com/vvce24cseaiml0104-web/SimpleCalculator.git'
+                    url: 'https://github.com/vvce24cseaiml0104-web/SimpleCalculator.git'
             }
         }
 
         stage('Build') {
             steps {
+                bat 'mvn -version'
                 bat 'mvn clean compile'
             }
         }
