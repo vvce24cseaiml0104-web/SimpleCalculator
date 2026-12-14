@@ -20,6 +20,19 @@ public class App {
         return total;
     }
 
+    // Intentional code smell for SonarQube demonstration
+    public static boolean isPositive(int number) {
+
+        if (number > 0) {
+            return true;
+        }
+        else if (number > 0) {
+            return false;
+        }
+
+        return false;
+    }
+
     public static void main(String[] args) {
 
         int[] marks = {80, 75, 90, 85, 70};
@@ -27,5 +40,6 @@ public class App {
         int total = calculateTotal(marks);
 
         System.out.println("Total Marks: " + total);
+        System.out.println("Is Positive: " + isPositive(10));
     }
 }
