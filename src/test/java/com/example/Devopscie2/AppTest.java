@@ -1,7 +1,7 @@
-
 package com.example.Devopscie2;
 
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class AppTest {
@@ -10,8 +10,7 @@ public class AppTest {
     void testCalculateTotal() {
         int[] marks = {80, 75, 90, 85, 70};
 
-        // Intentionally wrong expected value
-        assertEquals(500, App.calculateTotal(marks));
+        assertEquals(400, App.calculateTotal(marks));
     }
 
     @Test
