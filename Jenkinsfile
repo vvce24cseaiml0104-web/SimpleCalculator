@@ -11,13 +11,13 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/vvce24cseaiml0104-web/SimpleCalculator.git'
+                checkout scm
             }
         }
 
         stage('Build') {
             steps {
+                bat 'java -version'
                 bat 'mvn -version'
                 bat 'mvn clean compile'
             }
@@ -32,14 +32,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-Local') {
-                    withCredentials([
-                        string(
-                            credentialsId: 'sonar-token',
-                            variable: 'SONAR_TOKEN'
-                        )
-                    ]) {
-                        bat 'mvn sonar:sonar -Dsonar.projectKey=Devopscie2 -Dsonar.token=%SONAR_TOKEN%'
-                    }
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=Devopscie2'
                 }
             }
         }
