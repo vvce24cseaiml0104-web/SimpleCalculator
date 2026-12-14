@@ -12,7 +12,9 @@ public class App {
 
         for (int mark : marks) {
             if (mark < 0 || mark > 100) {
-                throw new IllegalArgumentException("Marks must be between 0 and 100");
+                throw new IllegalArgumentException(
+                    "Marks must be between 0 and 100"
+                );
             }
             total += mark;
         }
@@ -42,7 +44,7 @@ public class App {
         }
     }
 
-    // Intentional issues for SonarQube testing
+    // Intentional code-quality issues for SonarQube testing
     public void checkCodeSmell() {
         int number = 10;
         int unusedValue = 20;
@@ -51,6 +53,7 @@ public class App {
     }
 
     public static void main(String[] args) {
+
         int[] marks = {85, 90, 80, 75, 90};
 
         int total = calculateTotal(marks);
