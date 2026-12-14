@@ -4,18 +4,15 @@ package com.example.Devopscie2;
 public class App {
 
     public static int calculateTotal(int[] marks) {
-
         if (marks == null || marks.length != 5) {
-            throw new IllegalArgumentException(
-                "Enter marks for exactly 5 subjects");
+            throw new IllegalArgumentException("Enter exactly 5 marks");
         }
 
         int total = 0;
 
         for (int mark : marks) {
             if (mark < 0 || mark > 100) {
-                throw new IllegalArgumentException(
-                    "Marks must be between 0 and 100");
+                throw new IllegalArgumentException("Marks must be between 0 and 100");
             }
             total += mark;
         }
@@ -28,10 +25,8 @@ public class App {
     }
 
     public static String calculateGrade(double percentage) {
-
         if (percentage < 0 || percentage > 100) {
-            throw new IllegalArgumentException(
-                "Invalid percentage");
+            throw new IllegalArgumentException("Invalid percentage");
         }
 
         if (percentage >= 90) {
@@ -47,17 +42,22 @@ public class App {
         }
     }
 
-    public static void main(String[] args) {
+    // Intentional issues for SonarQube testing
+    public void checkCodeSmell() {
+        int number = 10;
+        int unusedValue = 20;
 
+        System.out.println("Testing SonarQube");
+    }
+
+    public static void main(String[] args) {
         int[] marks = {85, 90, 80, 75, 90};
 
         int total = calculateTotal(marks);
         double percentage = calculatePercentage(marks);
         String grade = calculateGrade(percentage);
 
-        System.out.println("Student Grade Calculator");
-        System.out.println("------------------------");
-        System.out.println("Total Marks: " + total + "/500");
+        System.out.println("Total Marks: " + total);
         System.out.println("Percentage: " + percentage + "%");
         System.out.println("Grade: " + grade);
     }

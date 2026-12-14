@@ -29,10 +29,31 @@ public class AppTest {
     }
 
     @Test
+    public void testGradeB() {
+        assertEquals("B", App.calculateGrade(75));
+    }
+
+    @Test
+    public void testGradeC() {
+        assertEquals("C", App.calculateGrade(65));
+    }
+
+    @Test
+    public void testGradeD() {
+        assertEquals("D", App.calculateGrade(45));
+    }
+
+    @Test
     public void testInvalidMarks() {
         int[] marks = {85, 90, 80, 75, 110};
 
         assertThrows(IllegalArgumentException.class,
                 () -> App.calculateTotal(marks));
+    }
+
+    @Test
+    public void testInvalidPercentage() {
+        assertThrows(IllegalArgumentException.class,
+                () -> App.calculateGrade(110));
     }
 }
